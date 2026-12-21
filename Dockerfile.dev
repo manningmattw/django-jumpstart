@@ -22,8 +22,8 @@ WORKDIR /project_name
 
 # Copy project and install dependencies
 COPY . .
+RUN pip install --no-cache-dir -e ".[dev]"
 RUN chown -R project_name /project_name
-RUN pip install -r requirements.txt
 
 RUN mkhomedir_helper project_name
 USER project_name

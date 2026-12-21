@@ -11,4 +11,4 @@ WORKDIR /project_name
 
 # Copy project and install dependencies
 COPY . .
-RUN pip install -r requirements.txt
+RUN pip install --no-cache-dir .
