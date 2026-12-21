@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "project_name"
+version = "0.1.0"
+description = "A Django project built with Django Jumpstart"
+readme = "Readme.md"
+requires-python = ">=3.15"
+dependencies = [
+    "Django",
+    "django-extensions",
+    "psycopg2-binary",
+    "python-dotenv",
+    "requests",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ipython",
+    "pytest-django",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["project_name*", "app_name*"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "project_name.settings.development"
+python_files = ["tests.py", "test_*.py", "tests_*.py", "*_tests.py"]
